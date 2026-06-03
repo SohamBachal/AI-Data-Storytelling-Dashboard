@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>StoryLytics AI</title>
+
+<link rel="icon" type="image/png"
+href="{{ url_for('static', filename='Logo.png') }}">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* ===================================================== */
+/* NAVBAR */
+/* ===================================================== */
+
+.navbar{
+    position:fixed;
+    top:0;
+    width:100%;
+    height:75px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 40px;
+
+    background:rgba(15,23,42,0.85);
+
+    backdrop-filter:blur(12px);
+
+    z-index:1000;
+
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.nav-left{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.logo{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.brand h2{
+    font-size:24px;
+    color:#00ffd5;
+}
+
+.brand .tagline{
+    font-size:12px;
+    color:#cbd5e1;
+}
+
+.nav-center{
+    display:flex;
+    gap:45px;
+}
+
+.nav-center a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+    font-size:15px;
+}
+
+.nav-center a:hover{
+    color:#00ffd5;
+}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.nav-right a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+}
+
+.nav-right a:hover{
+    color:#00ffd5;
+}
+
+.search-box input{
+    padding:10px 18px;
+    border:none;
+    outline:none;
+    border-radius:25px;
+    width:220px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+}
+
+.search-box input::placeholder{
+    color:#cbd5e1;
+}
+
+.pro-btn{
+    background:linear-gradient(135deg,#00ffd5,#00bfff);
+    border:none;
+    padding:10px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.pro-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* ===================================================== */
+/* HERO SECTION */
+/* ===================================================== */
+
+.hero{
+    height:100vh;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.75),
+        rgba(0,0,0,0.75)
+    ),
+    url("https://images.unsplash.com/photo-1519389950473-47ba0277781c")
+    no-repeat center/cover;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 8%;
+}
+
+.hero-content{
+    max-width:650px;
+    animation:fadeUp 1s ease;
+}
+
+.hero-content h1{
+    font-size:65px;
+    line-height:1.2;
+    margin-bottom:25px;
+}
+
+.hero-content span{
+    color:#00ffd5;
+}
+
+.hero-content p{
+    color:#cbd5e1;
+    line-height:1.8;
+    margin-bottom:35px;
+    font-size:17px;
+}
+
+.btn{
+    background:linear-gradient(
+        135deg,
+        #ff7a18,
+        #ffb347
+    );
+
+    color:white;
+
+    border:none;
+
+    padding:16px 35px;
+
+    font-size:17px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+/* ===================================================== */
+/* INFO BOX */
+/* ===================================================== */
+
+.info-box{
+
+    width:420px;
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    padding:45px;
+
+    border-radius:28px;
+
+    backdrop-filter:blur(12px);
+
+    animation:fadeUp 1.2s ease;
+}
+
+.info-box h3{
+    color:#00ffd5;
+    font-size:22px;
+    margin-bottom:20px;
+}
+
+.line{
+    width:90px;
+    height:5px;
+    background:#00ffd5;
+    border-radius:20px;
+    margin-bottom:25px;
+}
+
+.info-box h2{
+    font-size:34px;
+    margin-bottom:25px;
+}
+
+.info-box p{
+    color:#cbd5e1;
+    line-height:1.8;
+}
+
+/* ===================================================== */
+/* SECTION COMMON */
+/* ===================================================== */
+
+section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:42px;
+    color:#00ffd5;
+    margin-bottom:15px;
+}
+
+.section-title p{
+    color:#cbd5e1;
+}
+
+/* ===================================================== */
+/* ABOUT */
+/* ===================================================== */
+
+.about{
+    background:#111827;
+}
+
+.about-content{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.about-text h3{
+    font-size:34px;
+    margin-bottom:20px;
+}
+
+.about-text p{
+    line-height:1.8;
+    color:#cbd5e1;
+}
+
+.about-image img{
+    width:100%;
+    border-radius:25px;
+}
+
+/* ===================================================== */
+/* FEATURES */
+/* ===================================================== */
+
+.features{
+    background:#0f172a;
+}
+
+.feature-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.feature-box{
+
+    background:rgba(255,255,255,0.05);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:22px;
+
+    padding:35px;
+
+    transition:0.4s;
+}
+
+.feature-box:hover{
+    transform:translateY(-10px);
+    border-color:#00ffd5;
+}
+
+.feature-box h3{
+    margin-bottom:15px;
+    color:#00ffd5;
+}
+
+.feature-box p{
+    color:#cbd5e1;
+    line-height:1.7;
+}
+
+/* ===================================================== */
+/* STATS */
+/* ===================================================== */
+
+.stats{
+    background:#111827;
+}
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:30px;
+}
+
+.stat-card{
+    text-align:center;
+    background:rgba(255,255,255,0.05);
+    padding:40px;
+    border-radius:22px;
+}
+
+.stat-card h2{
+    color:#00ffd5;
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+/* ===================================================== */
+/* CONTACT */
+/* ===================================================== */
+
+.contact-footer{
+
+    background:black;
+
+    text-align:center;
+
+    padding:60px 20px;
+}
+
+.contact-footer h2{
+    margin-bottom:25px;
+    color:#00ffd5;
+}
+
+.contact-footer p{
+    line-height:2;
+    color:#cbd5e1;
+}
+
+/* ===================================================== */
+/* ANIMATION */
+/* ===================================================== */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ===================================================== */
+/* RESPONSIVE */
+/* ===================================================== */
+
+@media(max-width:1100px){
+
+    .hero{
+        flex-direction:column;
+        justify-content:center;
+        gap:50px;
+        text-align:center;
+        padding-top:120px;
+        height:auto;
+        padding-bottom:80px;
+    }
+
+    .hero-content h1{
+        font-size:48px;
+    }
+
+    .about-content{
+        grid-template-columns:1fr;
+    }
+
+    .navbar{
+        flex-wrap:wrap;
+        height:auto;
+        padding:15px;
+        gap:20px;
+    }
+
+    .nav-center{
+        gap:20px;
+    }
+}
+
+@media(max-width:768px){
+
+    .hero-content h1{
+        font-size:38px;
+    }
+
+    .info-box{
+        width:100%;
+    }
+
+    .search-box{
+        display:none;
+    }
+
+    .nav-center{
+        display:none;
+    }
+}
+
+</style>
+
+<script>
+
+function goToDashboard(){
+
+    window.location.href="/dashboard";
+}
+
+function comingSoon(){
+
+    alert("Feature coming soon!");
+}
+
+</script>
+
+</head>
+
+<body>
+
+<!-- ===================================================== -->
+<!-- NAVBAR -->
+<!-- ===================================================== -->
+
+<div class="navbar">
+
+    <div class="nav-left">
+
+        <img src="{{ url_for('static', filename='Logo.png') }}"
+        class="logo">
+
+        <div class="brand">
+
+            <h2>StoryLytics AI</h2>
+
+            <span class="tagline">
+                Turn Data Into Insights
+            </span>
+
+        </div>
+
+    </div>
+
+    <div class="nav-center">
+
+        <a href="#about">About</a>
+
+        <a href="#features">Features</a>
+
+        <a href="#stats">Statistics</a>
+
+        <a href="#contact">Contact</a>
+
+    </div>
+
+    <div class="search-box">
+
+        <input type="text"
+        placeholder="Search...">
+
+    </div>
+
+    <div class="nav-right">
+
+        <a href="#"
+        onclick="comingSoon()">
+
+            Login
+
+        </a>
+
+        <a href="#"
+        onclick="comingSoon()">
+
+            Sign Up
+
+        </a>
+
+        <button class="pro-btn"
+        onclick="comingSoon()">
+
+            Get Premium
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ===================================================== -->
+<!-- HERO -->
+<!-- ===================================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <h1>
+
+            Transform Your
+            <span>Data</span>
+            Into Smart Stories
+
+        </h1>
+
+        <p>
+
+            Upload CSV or Excel datasets and let AI automatically
+            generate charts, insights, correlations, trends,
+            machine learning predictions, and interactive reports.
+
+        </p>
+
+        <button class="btn"
+        onclick="goToDashboard()">
+
+            Start Analyzing
+
+        </button>
+
+    </div>
+
+    <div class="info-box">
+
+        <h3>AI Powered Analytics</h3>
+
+        <div class="line"></div>
+
+        <h2>Smart Visualization Engine</h2>
+
+        <p>
+
+            StoryLytics AI automatically detects patterns,
+            recommends the best charts using XGBoost AI,
+            generates interactive dashboards,
+            and creates AI-powered insights instantly.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- ABOUT -->
+<!-- ===================================================== -->
+
+<section class="about" id="about">
+
+    <div class="section-title">
+
+        <h2>About StoryLytics AI</h2>
+
+        <p>
+            Intelligent Data Storytelling Platform
+        </p>
+
+    </div>
+
+    <div class="about-content">
+
+        <div class="about-text">
+
+            <h3>
+
+                AI Based Data Visualization & Analytics
+
+            </h3>
+
+            <p>
+
+                StoryLytics AI helps users upload datasets
+                and automatically convert raw data into
+                meaningful insights, charts, and reports.
+
+                The system uses machine learning algorithms,
+                automated EDA, XGBoost chart recommendation,
+                and interactive dashboards to simplify
+                data analysis for everyone.
+
+            </p>
+
+        </div>
+
+        <div class="about-image">
+
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71"
+            alt="analytics">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- FEATURES -->
+<!-- ===================================================== -->
+
+<section class="features" id="features">
+
+    <div class="section-title">
+
+        <h2>Powerful Features</h2>
+
+        <p>
+
+            Advanced AI capabilities for smarter analytics
+
+        </p>
+
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-box">
+
+            <h3>📊 AI Chart Recommendation</h3>
+
+            <p>
+
+                Automatically recommends the best chart
+                using XGBoost machine learning model.
+
+            </p>
+
+        </div>
+
+        <div class="feature-box">
+
+            <h3>📈 Interactive Visualization</h3>
+
+            <p>
+
+                Dynamic Plotly charts with zoom,
+                hover effects, and responsive layouts.
+
+            </p>
+
+        </div>
+
+        <div class="feature-box">
+
+            <h3>🤖 Machine Learning Insights</h3>
+
+            <p>
+
+                Detects correlations, trends,
+                outliers, and predictive insights.
+
+            </p>
+
+        </div>
+
+        <div class="feature-box">
+
+            <h3>⚡ Fast Dataset Processing</h3>
+
+            <p>
+
+                Quickly process CSV and Excel datasets
+                with optimized backend processing.
+
+            </p>
+
+        </div>
+
+        <div class="feature-box">
+
+            <h3>📄 PDF Report Generation</h3>
+
+            <p>
+
+                Download complete AI-generated reports
+                with charts and insights.
+
+            </p>
+
+        </div>
+
+        <div class="feature-box">
+
+            <h3>🧠 Automated EDA</h3>
+
+            <p>
+
+                Automatic exploratory data analysis
+                with smart recommendations.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- STATS -->
+<!-- ===================================================== -->
+
+<section class="stats" id="stats">
+
+    <div class="section-title">
+
+        <h2>Platform Statistics</h2>
+
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+
+            <h2>10+</h2>
+
+            <p>AI Visualizations</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2>95%</h2>
+
+            <p>Smart Chart Accuracy</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2>24/7</h2>
+
+            <p>Fast Processing</p>
+
+        </div>
+
+        <div class="stat-card">
+
+            <h2>100%</h2>
+
+            <p>Interactive Dashboard</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- CONTACT -->
+<!-- ===================================================== -->
+
+<footer class="contact-footer" id="contact">
+
+    <h2>Contact Us</h2>
+
+    <p>
+
+        <b>Soham Bachal</b> & <b>Vedika Sawant</b>
+
+    </p>
+
+    <p>
+
+        📧 bsoham2704@gmail.com
+
+        <br>
+
+        📧 vedasawant3132@gmail.com
+
+    </p>
+
+    <p>
+
+        📞 7249594326
+
+        <br>
+
+        📞 8983795295
+
+    </p>
+
+    <br>
+
+    <p>
+
+        Built with Flask, Plotly, XGBoost & AI
+
+    </p>
+
+</footer>
+
+</body>
+</html>
